@@ -1,0 +1,254 @@
+%-------------------------
+% Resume in LaTeX
+% Author : Tingyu (Robert) Zhang
+% Industry version, updated November 2026 (compiled locally with tectonic)
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,9pt]{article}
+\usepackage{iftex}
+% pdfLaTeX (e.g. Overleaf) uses Times; XeTeX/tectonic needs an OpenType Times clone to get bold and small caps
+\ifPDFTeX
+  \usepackage{times}
+  \usepackage[utf8]{inputenc}
+\else
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[
+    Extension = .otf,
+    Ligatures = CommonOff,
+    UprightFont = *-regular,
+    BoldFont = *-bold,
+    ItalicFont = *-italic,
+    BoldItalicFont = *-bolditalic]
+\fi
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{fontawesome5}
+\usepackage{xcolor}
+\usepackage{amsmath}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\definecolor{titlecolor}{RGB}{0, 51, 102}
+\definecolor{sectioncolor}{RGB}{0, 76, 153}
+
+\titleformat{\section}{
+  \vspace{-8pt}\scshape\raggedright\large\color{sectioncolor}
+}{}{0em}{}[\color{sectioncolor}\titlerule \vspace{-6pt}]
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textit{\small #2} \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.3in, itemsep=0pt, parsep=0pt, topsep=2pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+\begin{document}
+
+%----------HEADING-----------------
+\begin{center}
+    \textbf{\Huge \scshape \color{titlecolor} Tingyu (Robert) Zhang} \\ \vspace{2pt}
+    \small \faMapMarker\ San Jose, CA $|$
+    \faPhone\ +1-323-943-5582 $|$
+    \faEnvelope\ \href{mailto:zty9854@gmail.com}{\underline{zty9854@gmail.com}} $|$
+    \faGithub\ \href{https://github.com/Robert54}{\underline{github.com/Robert54}} \\ \vspace{1pt}
+    \faLinkedin\ \href{https://www.linkedin.com/in/tingyu-zhang-b3357314a/}{\underline{linkedin.com/in/tingyu-zhang-b3357314a}} $|$
+    \faGlobe\ \href{https://www.tingyuzhang.com}{\underline{tingyuzhang.com}} \\ \vspace{1pt}
+    \small Availability: Onsite, Hybrid, Remote $|$ Authorized to work in the US
+\end{center}
+
+%----------PROFESSIONAL EXPERIENCE-----------------
+\section{Professional Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Neural Motion}{Ontario, CA (Remote)}
+      {Founding Cloud Architect}{August 2026 -- Present}
+      \resumeItemListStart
+        \resumeItem{\textbf{Cloud \& ML Infrastructure:} Lead cloud and ML infrastructure for Neural Motion's cross-embodiment data platform, covering distributed training, inference, and production AI services.}
+        \resumeItem{\textbf{GPU Training Clusters:} Design and operate GPU training clusters on GCP, including checkpointing, spot recovery, and high-speed interconnect validation for large-scale robot-policy training.}
+        \resumeItem{\textbf{Cross-Embodiment Data Platform:} Build data-platform infrastructure that turns source-embodiment robot data into target-aligned training data across heterogeneous robot bodies.}
+        \resumeItem{\textbf{NVIDIA Video-to-Data Challenge 2026:} Competed as team Neural Motion in three tracks --- human/object/object-pose reconstruction from third-person video; physics-based motion policies trained on 8$\times$H100 GCP Spot VMs; and egocentric hand--object reconstruction.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {IntBot}{Ontario, CA (Remote)}
+      {Robotics Engineer}{Oct 2025 -- July 2026}
+      \resumeItemListStart
+        \resumeItem{\textbf{Real-Time Communication Infrastructure:} Optimized LiveKit WebRTC stack for humanoid robotics, achieving sub-100ms end-to-end latency through adaptive jitter buffer tuning and transport-wide congestion control (TWCC), enabling natural human-robot interaction at production scale.}
+        \resumeItem{\textbf{Multi-Agent Synchronization:} Engineered a timing-aligned coordination layer between action control and voice conversation agents using WebRTC data channels and custom timestamp-based signaling, eliminating audio-motion desynchronization across physical and conversational modalities.}
+        \resumeItem{\textbf{Proactive Social Engagement Architecture:} Designed a real-time hierarchical engagement pipeline comprising a streaming VLM gating layer, a cognition model for normative action decisions, and a perception model for egocentric social grounding --- coordinating voice and motion agents for proactive human-robot interaction in dynamic group settings.}
+        \resumeItem{\textbf{Streaming VLM Gating Layer:} Adapted MIT Han Lab's StreamingVLM into a continuous VL embedding search module monitoring the robot's egocentric video stream, enabling event-driven low-latency triggering of downstream cognition and agents without polling overhead.}
+        \resumeItem{\textbf{Cognition Model --- Social Action Decisions:} GRPO fine-tuned Cosmos Reason 8B on EgoNormia (proxemics, coordination, communication norms) using engagement success rate and social norm compliance as reward signals, driving real-time normative action decisions for voice and motion agents.}
+        \resumeItem{\textbf{Perception Model --- Egocentric Social Grounding:} SFT fine-tuned Cosmos Reason 2B on Ego4D Social Interaction benchmark (``Looking at Me'' / ``Talking to Me'' tasks) for low-latency gaze direction and active speaker identification, providing perceptual grounding for the cognition model.}
+        \resumeItem{\textbf{Omni Foundation Model --- LSM-Agent:} Contributed to training and evaluation of a unified full-body embodied agent (Mixture-of-Modality Transformer) modeling listening backchannels, co-speech gestures, and instruction-following locomotion; designed dual upper-body representation (SMPL kinematic + robot-native joint targets) for low-latency PD tracking on Unitree G1 and AgiBot~X2~\&~A2; achieved state-of-the-art FGD and Beat Correlation on BEAT2 benchmark.}
+        \resumeItem{\textbf{NVIDIA Cosmos Cookbook:} First author of a published recipe evaluating Cosmos-Reason2-8B for egocentric social and physical reasoning on IntBot humanoid robots.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Across America Insurance Services}{Riverside, CA}
+      {Forward Deployed Engineer}{July 2025 -- Oct 2025}
+      \resumeItemListStart
+        \resumeItem{\textbf{AI Voice Agent Automation:} Architected intelligent outbound calling system using Vapi, automating policy cancellation and renewal workflows with NLU, reducing manual calling time by 2 hours daily (25\% efficiency gain).}
+        \resumeItem{\textbf{SwaggerMCP Integration Platform:} Built an MCP server adapting any legacy backend via Swagger/OpenAPI specs into ChatGPT and Claude interfaces, enabling company-wide API automation and productivity.}
+        \resumeItem{\textbf{Transcription Pipeline:} Implemented automated batch transcription for 3CX call recordings using Whisper/Deepgram, syncing transcripts to ConceptOne Insurance SaaS with 95\%+ accuracy for compliance documentation.}
+        \resumeItem{\textbf{Automated Claims Intelligence:} Deployed Snapsheet AI for instant damage assessment, reducing average claim resolution from 5 days to 8~hours and improving customer satisfaction scores by 35\%.}
+        \resumeItem{\textbf{Fraud Prevention \& Risk Intelligence:} Built AI anomaly detection for Trucker's Cloud identifying fraudulent ELD data and unsafe driving patterns, detecting 200+ monthly cases and preventing \$800K in annual losses.}
+        \resumeItem{\textbf{Cross-functional AI Workflow Automation:} Developed 35+ custom GPT agents integrating ConceptOne, Hawksoft, and Outlook APIs for end-to-end policy management, quote generation, and customer communication automation.}
+        \resumeItem{\textbf{Cost-Optimized Email Intelligence:} Fine-tuned Qwen2.5 14B with OpenPipe ART RL pipeline, cutting inference costs 80\% vs.\ GPT-4 while maintaining 90\%+ accuracy in insurance intent classification.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {All Abilities Solutions}{Seattle, WA}
+      {Applied AI Engineer}{Dec 2024 -- July 2025}
+      \resumeItemListStart
+        \resumeItem{\textbf{AI SaaS Platform:} Built unified multimodal RAG platform with long-term memory for Northwest Center and Marriott Bonvoy, supporting real-world automation and customer service workflows.}
+        \resumeItem{\textbf{Model Optimization:} Fine-tuned Qwen2.5-VL (3B) via SFT + GRPO, achieving 40\% accuracy improvement in domain-specific visual recognition for janitorial automation.}
+        \resumeItem{\textbf{Edge Deployment:} Deployed lightweight models (DeepSeek R1, Gemma 3B) on mobile with MLX and MLC Chat, maintaining full offline capability on-device.}
+        \resumeItem{\textbf{Multimodal Agent Architecture:} Built Manus-inspired browser automation agent using LangManus/LangGraph for complex stateful workflows, integrated with Vapi for voice I/O.}
+        \resumeItem{\textbf{AI Safety \& Monitoring:} Implemented Arize observability for voice pipeline tracing and Hume AI for real-time sentiment analysis, ensuring enterprise-grade reliability.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {AffectusAI}{New York, NY}
+      {AI Full Stack Engineer}{June 2024 -- December 2024}
+      \resumeItemListStart
+        \resumeItem{\textbf{Personalized Growth Companion AI:} Led end-to-end design of a multi-agent LangGraph system delivering proactive personalized coaching, boosting user engagement by 40\%.}
+        \resumeItem{\textbf{Digital Self Module:} Fine-tuned Llama models on user-specific corpora to simulate user thought processes with vectorized long-term memory.}
+        \resumeItem{\textbf{RLHF Pipeline:} Implemented Growth-Oriented Principled Adversarial Training for a Coach agent with real-time emotional state-aware feedback generation.}
+        \resumeItem{\textbf{AI Safety Gateway:} Deployed low-latency output filter (keywords + classifiers + LLM-judge) for responsible interaction at enterprise throughput.}
+        \resumeItem{\textbf{System Optimization:} Built GraphRAG predictive context pipeline to pre-load user memories, reducing inference latency via KV cache optimization and a lightweight Weave synthesis layer.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Ping An Technology}{Shanghai, China}
+      {Machine Learning Engineer (NLP) Intern}{May 2021 -- August 2021}
+      \resumeItemListStart
+        \resumeItem{\textbf{Temporal Graph Neural Networks:} Developed temporal GNNs for policy release prediction with 78\% accuracy by analyzing historical documents and public opinions.}
+        \resumeItem{\textbf{Event Extraction Pipeline:} Built ElasticSearch + StanfordCoreNLP pipeline processing 10,000+ documents daily for policy-market dynamics analysis.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Shanghai Em-data Technology Co., Ltd.}{Shanghai, China}
+      {Machine Learning Engineer (Computer Vision) Intern}{September 2020 -- November 2020}
+      \resumeItemListStart
+        \resumeItem{\textbf{Precipitation Detection:} Improved satellite precipitation detection accuracy by 15\% via modified DeepLab V3+ with custom neural architectures and loss functions.}
+        \resumeItem{\textbf{Data Pipeline:} Synthesized satellite data with NWP models and built large-scale preprocessing pipeline for image alignment and stitching.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%----------KEY PROJECTS-----------------
+\section{Key Projects}
+    \resumeSubHeadingListStart
+      \resumeProjectHeading
+          {\textbf{AGI House Hackathon --- Inflection AI + LiveKit Integration}}{Summer 2025}
+          \resumeItemListStart
+            \resumeItem{Built real-time emotional AI system using Pi 3.1 emotion attribute labeling with LiveKit WebRTC; integrated Tavus for digital human coaching with dynamic emotional state detection.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Accessible Front-End Codegen} $|$ \emph{AI Engineering Hackathon}}{Summer 2025}
+          \resumeItemListStart
+            \resumeItem{Co-developed WCAG-compliant UI generator outperforming frontier LLMs by 32\% using Reasoning Reward Model; fine-tuned Qwen 4B with Unsloth achieving 91\% axe-core compliance. Created 18M token accessibility dataset with Claude 4 and Gemini 2.5 Flash.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{CUDA Codegen System} $|$ \emph{1st Place, Strong Compute GPU Hackathon}}{Spring 2025}
+          \resumeItemListStart
+            \resumeItem{Built PyTorch-to-CUDA transpiler achieving 40\% average speedup via fine-tuned Llama DeepSeek-7B with GRPO on compile success, correctness, and performance reward signals.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Compllama} $|$ \emph{2nd Place, Llama Impact Hackathon}}{Fall 2024}
+          \resumeItemListStart
+            \resumeItem{Built AI compliance automation for 500+ municipalities using Llama Stack with Together AI; won Best Usage of Llama Stack for ChromaDB~+ LlamaIndex orchestration.}
+          \resumeItemListEnd
+
+      \resumeProjectHeading
+          {\textbf{Depthwise Separable Convolution Acceleration on GPU} $|$ \emph{Parallel Computing}}{Winter 2022}
+          \resumeItemListStart
+            \resumeItem{Accelerated Depthwise Separable Convolution via parallelized GEMM with shared memory data re-use and register-level shuffling for optimal GPU memory access.}
+          \resumeItemListEnd
+    \resumeSubHeadingListEnd
+
+%----------TECHNICAL SKILLS-----------------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Robotics \& Multimodal AI:}{ LiveKit, WebRTC, VLM, StreamingVLM, Cosmos Reason, EgoNormia, Ego4D, SMPL, PD Control} \\
+     \textbf{ML \& Training:}{ PyTorch, SFT, GRPO, LoRA, fine-tuning, RAG, LangChain, LlamaIndex, MLX, Modal} \\
+     \textbf{Cloud \& GPU Infrastructure:}{ GCP (GPU training clusters, spot recovery), AWS, Docker} \\
+     \textbf{LLM \& Voice Platforms:}{ Claude, GPT-4o, Llama, Gemini, Vapi, ElevenLabs, Deepgram, Whisper, LiveKit Agents} \\
+     \textbf{Programming:}{ Python, TypeScript, JavaScript, CUDA, C++, SQL} \\
+     \textbf{Backend/Frontend:}{ FastAPI, NestJS, React, Next.js, PostgreSQL, MongoDB, Redis, Firebase, Prisma} \\
+     \textbf{Evaluation \& Safety:}{ Red-team testing, A/B frameworks, RAGas, NeMo Guardrails, Arize, Hume AI}
+    }}
+ \end{itemize}
+ \vspace{-12pt}
+
+%----------EDUCATION-----------------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {University of Southern California}{Los Angeles, CA}
+      {Master of Science in Computer Engineering}{July 2021 -- December 2023}
+      \resumeItemListStart
+        \resumeItem{\textbf{Relevant Coursework:} Web Development, Natural Language Processing, Machine Learning \& Deep Learning}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {University of Toronto}{Toronto, ON}
+      {Bachelor of Science in Computer Science, Double Minor in Mathematics \& Statistics}{August 2016 -- June 2021}
+      \resumeItemListStart
+        \resumeItem{\textbf{Relevant Coursework:} Software Engineering, Database Systems, Object-oriented Programming}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\end{document}

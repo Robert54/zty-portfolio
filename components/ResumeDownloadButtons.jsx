@@ -6,8 +6,8 @@ import { Download } from "lucide-react"
 const DownloadButtons = () => {
   const handleDownloadCV = () => {
     const link = document.createElement('a')
-    link.href = 'https://drive.google.com/uc?export=download&id=1cun3ejGVLocAvZ9gmrJhvzhvsccmhluE'
-    link.download = 'Tingyu_Zhang_Resume_2026.pdf'
+    link.href = '/Tingyu_Zhang_Resume.pdf'
+    link.download = 'Tingyu_Zhang_Resume.pdf'
 
     document.body.appendChild(link)
     link.click()

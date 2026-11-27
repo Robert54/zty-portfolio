@@ -6,10 +6,10 @@ import { Download } from "lucide-react";
 
 const DownloadButtons = () => {
   const handleDownloadCV = () => {
-    // Create a link element pointing at the current resume
+    // Create a link element pointing at the current resume (built from resume/Tingyu_Zhang_Resume.tex)
     const link = document.createElement('a');
-    link.href = 'https://drive.google.com/uc?export=download&id=1cun3ejGVLocAvZ9gmrJhvzhvsccmhluE';
-    link.download = 'Tingyu_Zhang_Resume_2026.pdf';
+    link.href = '/Tingyu_Zhang_Resume.pdf';
+    link.download = 'Tingyu_Zhang_Resume.pdf';
 
     // Append to document, trigger click, and remove
     document.body.appendChild(link);

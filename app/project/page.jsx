@@ -21,7 +21,7 @@ const projects = [
     title: "Video-to-Data Challenge 2026",
     date: "Fall 2026",
     description:
-      "Competed as team Neural Motion in three tracks of NVIDIA's Video-to-Data Challenge: reconstructing humans, objects and object poses from third-person video, training physics-based motion policies on 8×H100 GCP Spot clusters, and reconstructing egocentric hand–object interaction.",
+      "Competed as team Neural Motion in three tracks of NVIDIA's Video-to-Data Challenge: reconstructing humans, objects and object poses from third-person video, training physics-based motion policies on 8×H100 GCP Spot VMs, and reconstructing egocentric hand–object interaction.",
     stack: [
       { name: "SAM 3D Body" },
       { name: "PyTorch" },
