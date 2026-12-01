@@ -7,21 +7,22 @@ import MobileNav from "./MobileNav";
 
 const Header = () => {
   return (
-    <header className="py-8 xl:py-12 text-white">
+    // z-30 keeps the logo and button clickable above the home page's particle canvas
+    <header className="relative z-30 py-6 xl:py-8 text-white">
       <div className="container mx-auto flex justify-between items-center">
         {/* logo */}
-        <Link href="/">
-          <h1 className="text-4xl font-semibold">
+        <Link href="/" aria-label="Tingyu Zhang, home">
+          <span className="block text-4xl font-semibold">
             Tingyu<span className="text-accent">.</span>
-          </h1>
+          </span>
         </Link>
 
         {/* desktop nav & get in touch button */}
-        <div className="hidden xl:flex items-center gap-8">
+        <div className="hidden xl:flex items-center gap-10">
           <Nav />
-          <Link href="/contact">
-            <Button>Get in touch</Button>
-          </Link>
+          <Button asChild>
+            <Link href="/contact">Get in touch</Link>
+          </Button>
         </div>
 
         {/* mobile nav */}

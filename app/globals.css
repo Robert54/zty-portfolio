@@ -3,17 +3,22 @@
 @tailwind utilities;
 
 @layer base {
+  /* Pages with and without a scrollbar keep the same width, so the header stays put */
+  html {
+    scrollbar-gutter: stable;
+  }
   body {
     @apply font-primary bg-primary text-white leading-loose;
   }
+  /* in rem (48px, 80px, ... at the default text size) so headings follow the browser's text size like the rest */
   .h1 {
-    @apply text-[48px] xl:text-[80px] leading-[1.1] font-semibold;
+    @apply text-[3rem] xl:text-[5rem] xl-short:text-[4rem] xl-mini:text-[3.5rem] leading-[1.1] font-semibold;
   }
   .h2 {
-    @apply text-[36px] xl:text-[48px] leading-[1.1] font-semibold;
+    @apply text-[2.25rem] xl:text-[3rem] leading-[1.1] font-semibold;
   }
   .h3 {
-    @apply text-[20px] xl:text-[24px] leading-[1.1] font-semibold;
+    @apply text-[1.25rem] xl:text-[1.5rem] leading-[1.1] font-semibold;
   }
   .text-outline {
     -webkit-text-stroke: 1px #ffffff;
@@ -22,4 +27,16 @@
   .text-outline-hover {
     -webkit-text-stroke: 1px #00CED1;
   }
+}
+
+/* <details> disclosure cards draw their own chevron */
+summary::-webkit-details-marker {
+  display: none;
+}
+
+/* While a menu or list is open, Radix's scroll lock (react-remove-scroll-bar) hides the scrollbar and adds
+   its width as body margin. The gutter reserved above already keeps that space, so without this the page
+   would shift sideways on every open and close. */
+html body[data-scroll-locked] {
+  margin-right: 0 !important;
 }

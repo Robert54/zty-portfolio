@@ -15,9 +15,9 @@ const buttonVariants = cva(
           "border border-accent bg-transparent text-accent hover:bg-accent hover:text-primary",
       },
       size: {
-        default: "h-[44px] px-6",
-        md: "h-[48px] px-6",
-        lg: "h-[56px] px-8 text-sm uppercase tracking-[2px]",
+        default: "h-11 px-6",
+        md: "h-12 px-6",
+        lg: "h-14 px-8 text-sm uppercase tracking-[2px]",
       },
     },
     defaultVariants: {

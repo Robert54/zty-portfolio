@@ -67,7 +67,7 @@ export default function Photo() {
             opacity: 1,
             transition: { delay: 0.4, duration: 0.4, ease: "easeInOut" },
           }}
-          className="w-[300px] h-[300px] xl:w-[500px] xl:h-[500px] relative overflow-hidden cursor-pointer"
+          className="w-[18.75rem] h-[18.75rem] xl:w-[31.25rem] xl:h-[31.25rem] xl-short:w-[26.25rem] xl-short:h-[26.25rem] xl-mini:w-[22.5rem] xl-mini:h-[22.5rem] relative overflow-hidden cursor-pointer"
           onClick={handleAvatarOpen}
           onKeyDown={handleAvatarKeyDown}
           // A button only while the photo shows; the open avatar has its own Close button
@@ -98,7 +98,7 @@ export default function Photo() {
 
         {/* Animated circle */}
         <motion.svg
-          className="w-[300px] xl:w-[500px] h-[300px] xl:h-[500px] absolute top-0 left-0 pointer-events-none"
+          className="w-[18.75rem] xl:w-[31.25rem] h-[18.75rem] xl:h-[31.25rem] xl-short:w-[26.25rem] xl-short:h-[26.25rem] xl-mini:w-[22.5rem] xl-mini:h-[22.5rem] absolute top-0 left-0 pointer-events-none"
           fill="transparent"
           viewBox="0 0 500 500"
           xmlns="http://www.w3.org/2000/svg"
@@ -124,9 +124,10 @@ export default function Photo() {
           />
         </motion.svg>
 
-        {/* Caption under the circle; hidden (but keeps its space) while the avatar is open */}
+        {/* Caption under the circle; hidden (but keeps its space) while the avatar is open.
+            Dropped on desktop windows under 520px tall, where it would land on the bottom edge. */}
         <p
-          className={`mt-4 text-center text-sm text-white/60 ${isAvatarOpen ? "invisible" : ""}`}
+          className={`mt-4 text-center text-sm text-white/60 [@media(min-width:75em)_and_(max-height:32.4375em)]:hidden ${isAvatarOpen ? "invisible" : ""}`}
           aria-hidden="true"
         >
           Talk to my AI avatar · uses your mic

@@ -13,7 +13,9 @@ module.exports = {
   theme: {
     container: {
       center: true,
-      padding: "15px",
+      padding: "0.9375rem", // 15px at the default text size
+      // rem rather than em, so a container with its own text size (e.g. text-sm) keeps the page width
+      screens: { sm: "40rem", md: "48rem", lg: "60rem", xl: "75rem" },
     },
     extend: {
       colors: {
@@ -46,11 +48,22 @@ module.exports = {
         "accordion-up": "accordion-up 0.2s ease-out",
       },
     },
+    // In em (16px each at the default text size), so a visitor who sets a larger browser text size
+    // gets the layout of a smaller window instead of text overflowing a layout sized in px.
+    // Later entries win over earlier ones.
     screens: {
-      sm: "640px",
-      md: "768px",
-      lg: "960px",
-      xl: "1200px",
+      sm: "40em", // 640px
+      md: "48em", // 768px
+      lg: "60em", // 960px
+      xl: "75em", // 1200px
+      // desktop windows too short for the full-size hero plus the chapter line (< 960px tall)
+      "xl-short": { raw: "(min-width: 75em) and (max-height: 59.9375em)" },
+      // laptop windows such as 1440x789: the résumé sidebar gets compact so it fits on the first screen (< 840px)
+      "xl-snug": { raw: "(min-width: 75em) and (max-height: 52.4375em)" },
+      // even shorter: the chapter line moves below the fold instead of being cut by it (< 750px)
+      "xl-tiny": { raw: "(min-width: 75em) and (max-height: 46.8125em)" },
+      // small laptop windows (e.g. 1366x768 with a bookmarks bar): a smaller hero so it is not clipped (< 640px)
+      "xl-mini": { raw: "(min-width: 75em) and (max-height: 39.9375em)" },
     },
     fontFamily: {
       primary: "var(--font-jetbrainsMono)",

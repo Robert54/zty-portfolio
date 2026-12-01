@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Social from "@/components/Social";
 import Photo from "@/components/Photo";
-import Stats from "@/components/Stats";
+import JourneyBar from "@/components/JourneyBar";
 import DownloadButtons from "@/components/DownloadButtons";
 import dynamic from 'next/dynamic';
 
@@ -25,20 +25,23 @@ export default function Home() {
   }, []);
 
   return (
-    <section className="h-full relative">
+    // At least one screen tall minus the header (6rem, 6.75rem at xl: 96px and 108px at the default text size),
+    // so the chapter line sits at the bottom of the first view
+    <section className="relative flex flex-col min-h-[calc(100svh-6rem)] xl:min-h-[calc(100svh-6.75rem)]">
       {/* Render the 3D Scene as a background */}
       <div className="fixed inset-0 -z-10 opacity-40 xl:opacity-100">
         {showScene && <Scene />}
       </div>
       {/* hi */}
-      <div className="container mx-auto h-full relative z-10">
-        <div className="flex flex-col xl:flex-row items-center justify-between xl:pt-8 xl:pb-24">
+      {/* on very short screens the hero alone fills the first view, so the chapter line starts below the fold */}
+      <div className="container mx-auto relative z-10 flex-1 flex flex-col justify-center xl-tiny:min-h-[calc(100svh-6.75rem)]">
+        <div className="flex flex-col xl:flex-row items-center justify-between xl:pb-10 xl-short:pb-4">
           <div className="text-center xl:text-left order-2 xl:order-none">
             <span className="text-xl">Founding Cloud Architect @ Neural Motion</span>
-            <h1 className="h1 mb-6">
+            <h1 className="h1 mb-6 xl-mini:mb-4">
               Hello I&apos;m <br /> <span className="text-accent">Tingyu (Robert) Zhang</span>
             </h1>
-            <p className="max-w-[500px] mb-9 text-white/80">
+            <p className="max-w-[31.25rem] mx-auto xl:mx-0 mb-9 xl-short:mb-6 xl-mini:mb-4 xl-mini:leading-relaxed text-white/80">
               From models that read data, to agents that talk with people, to robots that work among them — I now build the data and compute that let robots learn across bodies.
             </p>
             {/* Download buttons and social icons */}
@@ -58,7 +61,10 @@ export default function Home() {
         </div>
       </div>
 
-      <Stats />
+      {/* the gradient dims the particles behind the chapter line so its text stays readable */}
+      <div className="relative z-10 pt-10 pb-12 xl:pb-10 xl-short:pt-6 xl-short:pb-6 bg-gradient-to-b from-transparent via-primary/80 to-primary">
+        <JourneyBar />
+      </div>
     </section>
   );
 }

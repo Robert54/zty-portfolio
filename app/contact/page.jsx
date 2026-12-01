@@ -84,7 +84,7 @@ export default function Contact() {
         <div className="flex flex-col xl:flex-row gap-[30px]">
           {/* form */}
           <div className="xl:w-[54%] order-2 xl:order-none">
-            <form onSubmit={handleSubmit} className="flex flex-col gap-6 p-10 bg-[#27272c] rounded-xl">
+            <form onSubmit={handleSubmit} className="flex flex-col gap-6 p-6 sm:p-10 bg-[#27272c] rounded-xl">
               <h3 className="text-4xl text-accent">Let&apos;s talk</h3>
               <p className="text-white/60">
                 Cross-embodiment robot data, GPU training infrastructure, world models, or anything else on this site.
@@ -99,8 +99,8 @@ export default function Contact() {
               {/* select */}
               <input type="hidden" name="service" value={service} />
               <Select value={service || undefined} onValueChange={setService}>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Select a service (optional)" />
+                <SelectTrigger className="w-full text-left h-auto min-h-12 py-[0.6875rem] [&>span]:line-clamp-2 [&>svg]:shrink-0">
+                  <SelectValue placeholder="Service (optional)" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>

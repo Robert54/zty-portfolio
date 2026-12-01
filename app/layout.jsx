@@ -1,6 +1,7 @@
 import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import PageTransition from "@/components/PageTransition";
 import StairTransition from "@/components/StairTransition";
 import { AudioProvider } from "@/components/AudioContext";
@@ -13,9 +14,10 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrainsMono",
 });
 
-const VoiceWave = dynamic(() => import("@/components/VoiceWave"), { 
+// The wave is fixed to the bottom of the screen, so it needs no placeholder space
+const VoiceWave = dynamic(() => import("@/components/VoiceWave"), {
   ssr: false,
-  loading: () => <div className="h-[90px]" />
+  loading: () => null
 })
 
 export const metadata = {
@@ -30,7 +32,7 @@ export default function RootLayout({ children }) {
         <AudioProvider>
           <div className="relative min-h-screen flex flex-col">
             <Suspense>
-              <Header className="relative z-30" />
+              <Header />
             </Suspense>
             <Suspense fallback={null}>
               <main className="flex-1 relative z-10">
@@ -40,7 +42,8 @@ export default function RootLayout({ children }) {
                 </PageTransition>
               </main>
             </Suspense>
-            <Suspense fallback={<div className="h-[90px]" />}>
+            <Footer />
+            <Suspense fallback={null}>
               <VoiceWave />
             </Suspense>
           </div>
