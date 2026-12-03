@@ -55,6 +55,8 @@ module.exports = {
       sm: "40em", // 640px
       md: "48em", // 768px
       lg: "60em", // 960px
+      // phones held sideways
+      sideways: { raw: "(min-width: 40em) and (max-width: 59.9375em) and (max-height: 30em)" },
       xl: "75em", // 1200px
       // desktop windows too short for the full-size hero plus the chapter line (< 960px tall)
       "xl-short": { raw: "(min-width: 75em) and (max-height: 59.9375em)" },
