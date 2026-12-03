@@ -32,20 +32,20 @@ export default function Home() {
       <div className="fixed inset-0 -z-10 opacity-40 xl:opacity-100">
         {showScene && <Scene />}
       </div>
-      {/* hi */}
+      {/* hi; data-particles-clear marks text the particle figures must not draw through */}
       {/* on very short screens the hero alone fills the first view, so the chapter line starts below the fold */}
       <div className="container mx-auto relative z-10 flex-1 flex flex-col justify-center xl-tiny:min-h-[calc(100svh-6.75rem)]">
         <div className="flex flex-col xl:flex-row items-center justify-between xl:pb-10 xl-short:pb-4">
           <div className="text-center xl:text-left order-2 xl:order-none">
             <span className="text-xl">Founding Cloud Architect @ Neural Motion</span>
-            <h1 className="h1 mb-6 xl-mini:mb-4">
+            <h1 data-particles-clear className="h1 mb-6 xl-mini:mb-4">
               Hello I&apos;m <br /> <span className="text-accent">Tingyu (Robert) Zhang</span>
             </h1>
-            <p className="max-w-[31.25rem] mx-auto xl:mx-0 mb-9 xl-short:mb-6 xl-mini:mb-4 xl-mini:leading-relaxed text-white/80">
+            <p data-particles-clear className="max-w-[31.25rem] mx-auto xl:mx-0 mb-9 xl-short:mb-6 xl-mini:mb-4 xl-mini:leading-relaxed text-white/80">
               From models that read data, to agents that talk with people, to robots that work among them — I now build the data and compute that let robots learn across bodies.
             </p>
             {/* Download buttons and social icons */}
-            <div className="flex flex-col xl:flex-row items-center gap-8">
+            <div data-particles-clear className="flex flex-col xl:flex-row items-center gap-8">
               <DownloadButtons />
               <div className="mb-8 xl:mb-0">
                 <Social

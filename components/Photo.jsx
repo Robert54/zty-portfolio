@@ -68,6 +68,8 @@ export default function Photo() {
             transition: { delay: 0.4, duration: 0.4, ease: "easeInOut" },
           }}
           className="w-[18.75rem] h-[18.75rem] xl:w-[31.25rem] xl:h-[31.25rem] xl-short:w-[26.25rem] xl-short:h-[26.25rem] xl-mini:w-[22.5rem] xl-mini:h-[22.5rem] relative overflow-hidden cursor-pointer"
+          // the home page particle figures keep clear of the round photo
+          data-particles-clear="round"
           onClick={handleAvatarOpen}
           onKeyDown={handleAvatarKeyDown}
           // A button only while the photo shows; the open avatar has its own Close button
@@ -125,8 +127,10 @@ export default function Photo() {
         </motion.svg>
 
         {/* Caption under the circle; hidden (but keeps its space) while the avatar is open.
-            Dropped on desktop windows under 520px tall, where it would land on the bottom edge. */}
+            Dropped on desktop windows under 520px tall, where it would land on the bottom edge.
+            The home page particle figures dim behind it (data-particles-clear). */}
         <p
+          data-particles-clear
           className={`mt-4 text-center text-sm text-white/60 [@media(min-width:75em)_and_(max-height:32.4375em)]:hidden ${isAvatarOpen ? "invisible" : ""}`}
           aria-hidden="true"
         >
