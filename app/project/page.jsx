@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { BsGithub } from "react-icons/bs";
 import ProjectFigure from "@/components/project-figure/ProjectFigure";
+import ProjectList from "@/components/ProjectList";
 import ProjectPager from "@/components/ProjectPager";
 import { chapterById, projects } from "@/lib/journey";
 
@@ -62,7 +63,8 @@ const ProjectText = ({ project, number, open }) => {
             </span>
           )}
         </p>
-        <h2 className="text-[2rem] xl:text-[2.5rem] xl-tiny:text-[2.25rem] xl-mini:text-[2rem] [@media(max-width:22.4375em)]:text-[1.75rem] font-bold leading-tight text-balance text-white">
+        {/* tabIndex: opening a project from the list moves the keyboard here */}
+        <h2 tabIndex={-1} className="focus:outline-none text-[2rem] xl:text-[2.5rem] xl-tiny:text-[2.25rem] xl-mini:text-[2rem] [@media(max-width:22.4375em)]:text-[1.75rem] font-bold leading-tight text-balance text-white">
           {/* words like "Front-End" stay in one piece where they fit */}
           {project.title
             .split(/(\S+-\S+)/)
@@ -117,24 +119,46 @@ const ProjectText = ({ project, number, open }) => {
 const Work = () => {
   const [index, setIndex] = useState(0);
   const touch = useRef(null);
+  const texts = useRef(null);
+  const list = useRef(null);
 
   // Open the project named in the URL (/project#cuda-codegen), e.g. from the résumé timeline
   useEffect(() => {
     const openFromHash = () => {
       const named = projects.findIndex((p) => p.id === window.location.hash.slice(1));
       if (named >= 0) setIndex(named);
+      else if (!window.location.hash) setIndex(0);
     };
     openFromHash();
     window.addEventListener("hashchange", openFromHash);
     return () => window.removeEventListener("hashchange", openFromHash);
   }, []);
 
-  // Past the last project comes the first again
-  const open = (next) => {
+  // Past the last project comes the first again. Choosing from the list makes a step back in the
+  // history ("pushState"), going through the projects doesn't.
+  const open = (next, save = "replaceState") => {
     const i = (next + projects.length) % projects.length;
     setIndex(i);
     // Keep the address on the open project so it can be shared
-    window.history.replaceState(null, "", `#${projects[i].id}`);
+    window.history[save](null, "", `#${projects[i].id}`);
+  };
+
+  const scrolling = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+
+  // The list of all projects is below the first screen. Keyboard focus moves along, both ways.
+  const showAll = () => {
+    list.current.scrollIntoView({ behavior: scrolling() });
+    list.current.querySelector("h2").focus({ preventScroll: true });
+  };
+  const openFromList = (i) => {
+    open(i, "pushState");
+    // once the project's text is showing: up to the top, or on small screens until its title shows
+    requestAnimationFrame(() => {
+      const title = texts.current.children[i].querySelector("h2");
+      const end = title.getBoundingClientRect().bottom + window.scrollY + 16;
+      window.scrollTo({ top: Math.max(0, end - window.innerHeight), behavior: scrolling() });
+      title.focus({ preventScroll: true });
+    });
   };
 
   // On touch screens, swipe the figure sideways for the next or previous project
@@ -146,45 +170,55 @@ const Work = () => {
   };
 
   return (
-    <motion.section
+    <motion.div
       initial={{ opacity: 0 }}
       animate={{
         opacity: 1,
         transition: { delay: 0.4, duration: 0.4, ease: "easeIn" },
       }}
-      // at least the first screen below the header (6rem, 6.75rem at xl), so the footer starts under it
-      className="pb-12 lg:py-6 xl-tiny:py-3 min-h-[calc(100svh-6rem)] xl:min-h-[calc(100svh-6.75rem)] flex flex-col lg:justify-center"
     >
-      <div className="container mx-auto">
-        <h1 className="sr-only">Projects</h1>
-        <div className="grid gap-8 sideways:grid-cols-2 sideways:gap-x-6 sideways:items-center lg:grid-cols-2 lg:gap-10 xl:gap-16 lg:items-center [reading-flow:grid-order]">
-          <div className="order-2 sideways:order-none lg:order-none grid">
-            {projects.map((project, i) => (
-              <ProjectText key={project.id} project={project} number={String(i + 1).padStart(2, "0")} open={i === index} />
-            ))}
-          </div>
-          {/* sticky: where the text is taller than the window, the pager still starts on the first screen */}
-          <div className="flex flex-col items-center gap-4 sideways:gap-2 sideways:sticky sideways:bottom-3 lg:gap-8 xl-tiny:gap-6 lg:sticky lg:bottom-6">
-            <div
-              className="w-full touch-pan-y touch-pinch-zoom"
-              onPointerDown={(event) => {
-                // the first finger only, so pinching to zoom isn't taken for a swipe
-                touch.current = event.pointerType === "touch" && event.isPrimary ? { x: event.clientX, y: event.clientY } : null;
-              }}
-              onPointerUp={endSwipe}
-              onPointerCancel={() => (touch.current = null)}
-            >
-              <ProjectFigure
+      <section
+        // at least the first screen below the header (6rem, 6.75rem at xl), so the list starts under it
+        className="pb-12 lg:py-6 xl-tiny:py-3 min-h-[calc(100svh-6rem)] xl:min-h-[calc(100svh-6.75rem)] flex flex-col lg:justify-center"
+      >
+        <div className="container mx-auto">
+          <h1 className="sr-only">Projects</h1>
+          <div className="grid gap-10 sideways:grid-cols-2 sideways:gap-x-6 sideways:items-center lg:grid-cols-2 lg:gap-10 xl:gap-16 lg:items-center [reading-flow:grid-order]">
+            <div ref={texts} className="order-2 sideways:order-none lg:order-none grid">
+              {projects.map((project, i) => (
+                <ProjectText key={project.id} project={project} number={String(i + 1).padStart(2, "0")} open={i === index} />
+              ))}
+            </div>
+            {/* sticky: where the text is taller than the window, the pager still starts on the first screen */}
+            <div className="flex flex-col items-center gap-4 sideways:gap-2 sideways:sticky sideways:bottom-3 lg:gap-8 xl-tiny:gap-6 lg:sticky lg:bottom-11">
+              <div
+                className="w-full touch-pan-y touch-pinch-zoom"
+                onPointerDown={(event) => {
+                  // the first finger only, so pinching to zoom isn't taken for a swipe
+                  touch.current = event.pointerType === "touch" && event.isPrimary ? { x: event.clientX, y: event.clientY } : null;
+                }}
+                onPointerUp={endSwipe}
+                onPointerCancel={() => (touch.current = null)}
+              >
+                <ProjectFigure
+                  projects={projects}
+                  index={index}
+                  className="w-full aspect-[6/5] max-h-[min(17rem,30svh)] sm:max-h-[min(20rem,55svh)] sideways:max-h-[calc(100svh-10.5rem)] lg:max-h-[min(28rem,calc(100svh-14.5rem))]"
+                />
+              </div>
+              <ProjectPager
                 projects={projects}
                 index={index}
-                className="w-full aspect-[6/5] max-h-[min(17rem,30svh)] sm:max-h-[min(20rem,55svh)] sideways:max-h-[calc(100svh-10.5rem)] lg:max-h-[min(28rem,calc(100svh-14.5rem))]"
+                onOpen={open}
+                onShowAll={showAll}
+                className="w-full max-w-[32rem] lg:max-w-none"
               />
             </div>
-            <ProjectPager projects={projects} index={index} onOpen={open} className="w-full max-w-[32rem] lg:max-w-none" />
           </div>
         </div>
-      </div>
-    </motion.section>
+      </section>
+      <ProjectList ref={list} projects={projects} index={index} onOpen={openFromList} />
+    </motion.div>
   );
 };
 
