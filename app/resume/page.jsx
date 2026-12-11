@@ -9,10 +9,10 @@ import {
   FaAws,
 } from "react-icons/fa";
 import { SiCplusplus, SiPytorch, SiNvidia, SiGooglecloud, SiTypescript } from "react-icons/si";
-import { Briefcase, GraduationCap, Sparkles, ChevronDown, ArrowRight } from "lucide-react";
+import { Briefcase, GraduationCap, Sparkles, ChevronDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import DownloadButtons from "@/components/ResumeDownloadButtons"
 import { splitHighlightedText } from "@/lib/utils"
-import { timelineByChapter } from "@/lib/journey"
+import { timelineByChapter, publications, scholarProfile } from "@/lib/journey"
 
 // Chapters with their entries, oldest first (data lives in lib/journey.js)
 const timeline = timelineByChapter();
@@ -143,6 +143,76 @@ const ProjectEntry = ({ item }) => (
 );
 
 const entryComponents = { work: WorkEntry, education: EducationEntry, project: ProjectEntry };
+
+const focusRing =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-primary";
+
+// The author line: names don't break inside, mine is in bold, and each run of authors left out
+// shows as "…" but is read out as "9 more authors", so a screen reader hears where I am in the list
+const AuthorLine = ({ authors }) => {
+  const count = authors.reduce((sum, author) => sum + (typeof author === "number" ? author : 1), 0);
+  return (
+    <p className="mt-2 text-white/60 text-sm leading-snug">
+      {authors.map((author, index) => (
+        <React.Fragment key={index}>
+          {index > 0 && ", "}
+          {typeof author === "number" ? (
+            <>
+              <span aria-hidden="true">…</span>
+              <span className="sr-only">{author} more authors</span>
+            </>
+          ) : author === "Tingyu Zhang" ? (
+            <strong className="font-semibold text-white whitespace-nowrap">{author}</strong>
+          ) : (
+            <span className="whitespace-nowrap">{author}</span>
+          )}
+        </React.Fragment>
+      ))}{" "}
+      <span className="whitespace-nowrap">({count} authors)</span>
+    </p>
+  );
+};
+
+// A paper: date and venue, the title, the author line, what it covers, and its links
+const PublicationEntry = ({ item }) => (
+  <article className={`${cardStyles} p-5 xl:p-6`}>
+    <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+      <span>
+        <span className="text-accent">{item.date}</span>
+        {/* a narrow screen breaks the line before the dot, not after it */}
+        <span className="text-white/50"> ·{" "}{item.venue}</span>
+      </span>
+      {item.role && (
+        <span className="text-xs px-2 py-0.5 rounded-full border border-accent/60 text-accent whitespace-nowrap">
+          {item.role}
+        </span>
+      )}
+    </p>
+    <h3 className="mt-2 text-lg font-semibold leading-tight text-balance">
+      {/* words like "Closed-Loop" stay in one piece where they fit, as on the project page */}
+      {item.title
+        .split(/(\S+-\S+)/)
+        .map((part, i) => (i % 2 ? <span key={i} className="inline-block">{part}</span> : part))}
+    </h3>
+    <AuthorLine authors={item.authors} />
+    <p className="mt-3 max-w-[45rem] text-white/80 text-sm leading-relaxed text-pretty">{item.summary}</p>
+    <ul className="mt-5 flex flex-wrap gap-3">
+      {item.links.map((link) => (
+        <li key={link.href}>
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${link.label}${link.where ? ` ${link.where}` : ""}: ${item.title}`}
+            className={`inline-flex items-center gap-1.5 h-9 px-4 rounded-full border border-accent/60 text-accent text-sm hover:bg-accent hover:border-accent hover:text-primary transition-colors duration-300 ${focusRing}`}
+          >
+            {link.label} <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </article>
+);
 
 const ChapterNav = ({ active, onSelect, className = "", listClassName = "" }) => {
   const listRef = useRef(null);
@@ -397,6 +467,32 @@ export default function Resume() {
                   </ol>
                 </section>
               ))}
+
+              {/* Papers, newest first, with the Scholar profile for the full list */}
+              <section
+                id="publications"
+                aria-labelledby="publications-title"
+                className="border-t border-white/10 pt-12 scroll-mt-24 xl:scroll-mt-8"
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                  <h2 id="publications-title" className="text-2xl xl:text-3xl font-bold">Publications</h2>
+                  <a
+                    href={scholarProfile}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1 rounded text-sm text-accent hover:underline ${focusRing}`}
+                  >
+                    Google Scholar <ArrowUpRight size={16} aria-hidden="true" />
+                  </a>
+                </div>
+                <ol className="mt-6 flex flex-col gap-5">
+                  {publications.map((item) => (
+                    <li key={item.id} id={item.id} className="scroll-mt-24 xl:scroll-mt-8">
+                      <PublicationEntry item={item} />
+                    </li>
+                  ))}
+                </ol>
+              </section>
 
               {/* Skills and contact details */}
               <section aria-labelledby="skills-title" className="border-t border-white/10 pt-12">
